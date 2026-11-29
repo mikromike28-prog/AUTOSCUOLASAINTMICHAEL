@@ -1,16 +1,19 @@
 /* Sito del gruppo Saint Michael. Le pagine si costruiscono con tools/costruisci_sito.py.
    Veste propria del sito (29/11/2026). Michael: "non voglio che abbia l'identità dell'app ma che sia più maturo ed
-   elegante; quella grafica va associata solo all'app"; poi "sembra una testata giornalistica" (titoli con le grazie)
-   e "qualcosa di più moderno ed elegante, prova a sorprendermi" (riquadri tutti uguali su pannello nero).
+   elegante; quella grafica va associata solo all'app"; "sembra una testata giornalistica" (titoli con le grazie);
+   "qualcosa di più moderno ed elegante"; "togli il crema".
+   NIENTE CREMA, NIENTE BEIGE, NIENTE AVORIO: il fondo è bianco pieno, la banda alternata è un grigio freddo.
    Questa veste segue la skill frontend-design di Anthropic (github.com/anthropics/skills): si parte dal mondo del
    soggetto, cioè la strada e l'automobile, e si spende l'audacia in un punto solo.
    - Carattere: Barlow, nato dalle targhe e dai cartelli stradali. Titoli grandi e leggeri, come nei siti delle case
      automobilistiche; un solo carattere per tutto.
-   - Colori: carta chiara, verde bosco, inchiostro. Il rosso è solo dello stemma e del cartello dei quarant'anni.
+   - Colori: bianco, grigio freddo, nero d'asfalto. Il rosso è quello dello stemma e si usa poco: il cartello dei
+     quarant'anni, la riga sotto le figure, i tasti quando ci si passa sopra.
+   - Le bande scure sono asfalto, con la sua grana.
    - Il punto di carattere è la segnaletica: lo stemma dentro un sigillo che gira, la mezzeria sotto l'apertura,
      i numeri di "Chi siamo" disegnati come cartelli, i due tasti finali come frecce di direzione per le due sedi.
    - Movimento: una sequenza all'apertura della pagina, il sigillo che gira, poche comparse legate allo scorrere.
-     Niente comparse uguali su ogni blocco. Con il movimento ridotto tutto resta fermo.
+     Con il movimento ridotto tutto resta fermo.
    Il blu notte, l'oro e il Lexend restano solo a ciò che parla dell'app: il tasto e la pagina di Quiz GOAT.
    I caratteri sono serviti dal sito stesso: niente Google Fonts, niente cookie (licenza OFL nella cartella fonts).
    Regole di Michael che restano: un solo sistema di tasti; bordi uguali a sinistra e a destra; etichette in
@@ -30,17 +33,18 @@
 
 :root{
   color-scheme:light;
-  --carta:#FAF8F3;        /* il fondo */
-  --pietra:#EFECE4;       /* banda alternata */
+  --fondo:#FFFFFF;        /* bianco pieno */
+  --nebbia:#F1F2F4;       /* banda alternata: grigio freddo */
   --bianco:#FFFFFF;       /* pannelli e cartelli */
-  --verde:#0F3D2E;        /* verde bosco: titoli, tasti, bande scure */
-  --verde-notte:#0A2A20;  /* piede */
-  --foglia:#C3D4CB;       /* testo secondario sul verde */
-  --testo:#14211C;        /* inchiostro */
-  --tenue:#55635C;        /* testo secondario: quasi 6:1 sulla carta */
-  --riga:#DAD6CB;
-  --contorno:#7A857F;     /* contorno dei campi: più di 3:1 */
-  --rosso:#C5101A;        /* solo stemma e cartello */
+  --nero:#111214;         /* asfalto: titoli, tasti, bande scure */
+  --notte:#08090A;        /* piede */
+  --chiaro:#B7BBC3;       /* testo secondario sull'asfalto */
+  --testo:#0C0D0F;
+  --tenue:#5A5E66;        /* testo secondario: più di 6:1 sul bianco */
+  --riga:#E1E3E7;
+  --contorno:#777C85;     /* contorno dei campi: più di 4:1 */
+  --rosso:#C8101A;        /* il rosso dello stemma */
+  --grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .42 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --testi:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:6px;
   --morbido:cubic-bezier(.16,1,.3,1);
@@ -50,10 +54,11 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--carta);color:var(--testo);font-family:var(--testi);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(15,61,46,.14)}
-a{color:var(--verde);touch-action:manipulation;text-decoration-thickness:1px;text-underline-offset:4px}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--verde);outline-offset:4px;border-radius:2px}
-::selection{background:var(--verde);color:#fff}
+body{margin:0;background:var(--fondo);color:var(--testo);font-family:var(--testi);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(17,18,20,.12)}
+a{color:var(--nero);touch-action:manipulation;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}
+a:hover{color:var(--rosso)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--nero);outline-offset:4px;border-radius:2px}
+::selection{background:var(--rosso);color:#fff}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4{text-wrap:balance;line-height:1.1;letter-spacing:-.012em}
 p{text-wrap:pretty}
@@ -61,13 +66,13 @@ p{text-wrap:pretty}
 .nb{white-space:nowrap}
 
 /* salto al contenuto: compare al primo Tab */
-.salta{position:absolute;left:12px;top:-80px;z-index:20;background:var(--verde);color:#fff;font-weight:500;padding:10px 18px;border-radius:var(--r);text-decoration:none}
+.salta{position:absolute;left:12px;top:-80px;z-index:20;background:var(--nero);color:#fff;font-weight:500;padding:10px 18px;border-radius:var(--r);text-decoration:none}
 .salta:focus{top:12px}
 
 /* testata */
-.testata{position:sticky;top:0;z-index:10;background:var(--carta);border-bottom:1px solid var(--riga);padding-top:env(safe-area-inset-top,0px)}
+.testata{position:sticky;top:0;z-index:10;background:var(--fondo);border-bottom:1px solid var(--riga);padding-top:env(safe-area-inset-top,0px)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .testata{background:rgba(250,248,243,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .testata{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 }
 .testata .largo{display:flex;align-items:center;justify-content:space-between;gap:2px 24px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .marca{display:flex;align-items:center;gap:13px;color:var(--testo);text-decoration:none;font-weight:500;font-size:19px;line-height:1.15;min-height:48px}
@@ -76,24 +81,24 @@ p{text-wrap:pretty}
 .menu{display:flex;align-items:center;gap:34px}
 .menu a{color:var(--testo);text-decoration:none;font-weight:500;font-size:16.5px;white-space:nowrap;padding:10px 0}
 .menu a:not(.tasto){position:relative}
-.menu a:not(.tasto)::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--morbido)}
+.menu a:not(.tasto)::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:var(--nero);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--morbido)}
 .menu a:not(.tasto):hover::after,.menu a:not(.tasto):focus-visible::after{transform:scaleX(1)}
 .menu a.tasto{color:#fff;padding:11px 20px;font-size:15.5px}
 
 /* tasti: una coppia sola in tutto il sito */
 .tasti{display:flex;flex-wrap:wrap;gap:12px}
-.tasto{display:inline-block;background:var(--verde);color:#fff;font-family:var(--testi);font-weight:500;font-size:17px;letter-spacing:.005em;text-decoration:none;padding:15px 28px;border-radius:var(--r);border:1px solid var(--verde);line-height:1.2;transition:transform .3s var(--morbido),background-color .2s,color .2s,border-color .2s}
-.tasto:hover{background:var(--verde-notte);border-color:var(--verde-notte);transform:translateY(-2px)}
+.tasto{display:inline-block;background:var(--nero);color:#fff;font-family:var(--testi);font-weight:500;font-size:17px;letter-spacing:.005em;text-decoration:none;padding:15px 28px;border-radius:var(--r);border:1px solid var(--nero);line-height:1.2;transition:transform .3s var(--morbido),background-color .2s,color .2s,border-color .2s}
+.tasto:hover{background:var(--rosso);border-color:var(--rosso);transform:translateY(-2px)}
 .tasto:active{transform:translateY(0)}
-.tasto:focus-visible{outline:2px solid var(--verde);outline-offset:4px}
-.tasto.vuoto{background:transparent;color:var(--verde)}
-.tasto.vuoto:hover{background:var(--verde);border-color:var(--verde);color:#fff}
+.tasto:focus-visible{outline:2px solid var(--nero);outline-offset:4px}
+.tasto.vuoto{background:transparent;color:var(--nero)}
+.tasto.vuoto:hover{background:var(--nero);border-color:var(--nero);color:#fff}
 
 /* APERTURA. Titolo grande e leggero; lo stemma sta dentro un sigillo con i nomi delle due autoscuole, che gira piano. */
 .apertura{position:relative;overflow:hidden}
 .apertura .largo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(44px,7vw,112px);padding-bottom:clamp(52px,7vw,112px)}
 .occhiello{display:none}   /* il nome del gruppo è già nella testata */
-.apertura h1{font-size:clamp(40px,6.6vw,94px);margin:0 0 30px;font-weight:300;line-height:.98;letter-spacing:-.024em;color:var(--verde)}
+.apertura h1{font-size:clamp(40px,6.6vw,94px);margin:0 0 30px;font-weight:300;line-height:.98;letter-spacing:-.024em;color:var(--nero)}
 .apertura h1 .r{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}   /* la riga sale da dietro una maschera */
 .apertura h1 .r > span{display:block}
 .apertura .sotto{color:var(--tenue);font-size:clamp(19px,1.55vw,22px);line-height:1.55;margin:0 0 36px;max-width:42ch}
@@ -101,10 +106,10 @@ p{text-wrap:pretty}
 .stemma-apertura{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:430px;justify-self:center}
 .anello{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .anello circle{fill:none;stroke:var(--riga);stroke-width:1}
-.anello text{font-family:var(--testi);font-weight:500;font-size:17px;letter-spacing:.09em;fill:var(--verde)}
-.stemma-apertura img{position:relative;width:56%;filter:drop-shadow(0 16px 26px rgba(20,33,28,.22))}
+.anello text{font-family:var(--testi);font-weight:500;font-size:17px;letter-spacing:.09em;fill:var(--nero)}
+.stemma-apertura img{position:relative;width:56%;filter:drop-shadow(0 16px 26px rgba(12,13,15,.2))}
 /* la mezzeria: i tratti della strada chiudono l'apertura */
-.apertura::after{content:"";display:block;height:3px;background:repeating-linear-gradient(90deg,var(--verde) 0 52px,rgba(15,61,46,0) 52px 88px);transform-origin:0 50%}
+.apertura::after{content:"";display:block;height:3px;background:repeating-linear-gradient(90deg,var(--nero) 0 52px,rgba(17,18,20,0) 52px 88px);transform-origin:0 50%}
 @media (prefers-reduced-motion:no-preference){
   .apertura h1 .r > span{animation:riga-su 1s var(--morbido) both}
   .apertura h1 .r:nth-child(2) > span{animation-delay:.09s}
@@ -124,17 +129,17 @@ p{text-wrap:pretty}
 
 /* bande: si separano solo col cambio di fondo */
 section{padding:clamp(64px,9vw,132px) 0}
-section.alt{background:var(--pietra)}
-h2{font-size:clamp(34px,5vw,66px);margin:0 0 18px;font-weight:300;line-height:1;letter-spacing:-.022em;color:var(--verde)}
+section.alt{background:var(--nebbia)}
+h2{font-size:clamp(34px,5vw,66px);margin:0 0 18px;font-weight:300;line-height:1;letter-spacing:-.022em;color:var(--nero)}
 .intro{color:var(--tenue);font-size:20px;line-height:1.55;max-width:52ch;margin:0 0 48px}
 h3{font-size:22px;margin:0 0 6px;font-weight:500}
 
 /* CHI SIAMO: banda verde. La prima frase è il manifesto; i tre numeri sono tre cartelli. */
-#chi-siamo{background:var(--verde);color:#fff}
-#chi-siamo ::selection{background:#fff;color:var(--verde)}
+#chi-siamo{background:var(--nero) var(--grana);color:#fff}
+#chi-siamo a:hover,.piede a:hover{color:#fff}
 .chi{display:grid;gap:clamp(40px,6vw,76px)}
 .chi h2{color:#fff;margin-bottom:clamp(24px,3vw,40px)}
-.chi p{margin:0 0 16px;max-width:62ch;color:var(--foglia)}
+.chi p{margin:0 0 16px;max-width:62ch;color:var(--chiaro)}
 .chi h2 + p{font-size:clamp(24px,3.1vw,40px);font-weight:300;line-height:1.24;letter-spacing:-.012em;color:#fff;max-width:26em;margin:0 0 30px}
 .chi p:last-child{margin-bottom:0}
 .numeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);padding-top:clamp(32px,4vw,52px);border-top:1px solid rgba(255,255,255,.2)}
@@ -146,27 +151,30 @@ h3{font-size:22px;margin:0 0 6px;font-weight:500}
 .numero:nth-child(2) b{border-radius:50%;border:1.5px solid rgba(255,255,255,.75);color:#fff;font-weight:300;font-size:44px}
 /* da AM a CQC: il cartello bianco di direzione, col filetto nero */
 .numero:nth-child(3) b{height:66px;padding:0 20px;border-radius:9px;background:var(--bianco);color:var(--testo);font-size:25px;box-shadow:inset 0 0 0 3px var(--bianco),inset 0 0 0 5.5px var(--testo)}
-.numero span{color:var(--foglia);font-size:16.5px;line-height:1.4;max-width:22ch}
+.numero span{color:var(--chiaro);font-size:16.5px;line-height:1.4;max-width:22ch}
 
 /* PATENTI: niente scatole. Una figura, il nome grande, una riga che si colora al passaggio. */
 .patenti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
 .pat{display:flex;flex-direction:column;color:var(--testo);text-decoration:none}
-.pat .fig{display:block;overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);padding:9%;margin-bottom:20px}
+/* il fondo della figura lo decide questo foglio, non la pagina: grigio freddo sul bianco, bianco sul grigio */
+.pat .fig{display:block;overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);padding:9%;margin-bottom:20px;background:var(--nebbia)!important}
+section.alt .pat .fig{background:var(--bianco)!important}
+.pat:not(.tav):not(.guida) .fig img{mix-blend-mode:multiply}
 .pat .fig img{width:100%;height:100%;min-height:0;object-fit:contain;transition:transform .8s var(--morbido)}
 .pat:hover .fig img{transform:scale(1.07)}
-.pat b{font-weight:300;font-size:clamp(28px,3.1vw,42px);line-height:1.05;letter-spacing:-.02em;color:var(--verde)}
+.pat b{font-weight:300;font-size:clamp(28px,3.1vw,42px);line-height:1.05;letter-spacing:-.02em;color:var(--nero)}
 .pat span:last-child{position:relative;margin-top:12px;padding-top:13px;font-size:16.5px;color:var(--tenue);line-height:1.4}
 .pat span:last-child::before,.pat span:last-child::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--riga)}
-.pat span:last-child::after{height:2px;top:-.5px;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--morbido)}
+.pat span:last-child::after{height:2px;top:-.5px;background:var(--rosso);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--morbido)}
 .pat:hover span:last-child::after,.pat:focus-visible span:last-child::after{transform:scaleX(1)}
 .sotto-titolo{margin:60px 0 16px;font-size:22px;color:var(--testo)}
 .servizi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.serv{display:flex;flex-direction:column;gap:4px;border:1px solid var(--verde);border-radius:var(--r);padding:22px 26px;color:var(--testo);text-decoration:none;transition:background-color .3s,transform .3s var(--morbido)}
-.serv b{font-weight:500;font-size:22px;line-height:1.2;color:var(--verde);transition:color .3s}
+.serv{display:flex;flex-direction:column;gap:4px;border:1px solid var(--nero);border-radius:var(--r);padding:22px 26px;color:var(--testo);text-decoration:none;transition:background-color .3s,transform .3s var(--morbido)}
+.serv b{font-weight:500;font-size:22px;line-height:1.2;color:var(--nero);transition:color .3s}
 .serv span{font-size:16px;color:var(--tenue);line-height:1.4;transition:color .3s}
-.serv:hover{background:var(--verde);transform:translateY(-2px)}
+.serv:hover{background:var(--nero);transform:translateY(-2px)}
 .serv:hover b{color:#fff}
-.serv:hover span{color:var(--foglia)}
+.serv:hover span{color:var(--chiaro)}
 
 /* le due immagini di lato sono disegnate nei colori dell'app (blu e oro): in questa veste restano fuori.
    Per rimetterle basta togliere la riga qui sotto e ridare a .con-lato le due colonne. */
@@ -176,7 +184,7 @@ h3{font-size:22px;margin:0 0 6px;font-weight:500}
 .patenti.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
 .servizi.due{grid-template-columns:repeat(2,minmax(0,1fr))}
 .patenti.pro .fig{aspect-ratio:4/3}
-.pat.tav .fig{padding:0;background:var(--bianco)}
+.pat.tav .fig{padding:0}
 .pat.tav .fig img{object-fit:cover}
 
 /* tavole */
@@ -194,16 +202,16 @@ h3{font-size:22px;margin:0 0 6px;font-weight:500}
 .passi li{counter-increment:passo;display:grid;grid-template-columns:58px 1fr;padding:24px 0;border-top:1px solid var(--riga)}
 .passi li:first-child{border-top:0;padding-top:0}
 .passi li:last-child{padding-bottom:0}
-.passi li::before{content:counter(passo);grid-row:1 / span 2;font-weight:300;font-size:50px;line-height:.86;letter-spacing:-.02em;color:var(--verde)}
+.passi li::before{content:counter(passo);grid-row:1 / span 2;font-weight:300;font-size:50px;line-height:.86;letter-spacing:-.02em;color:var(--nero)}
 .passi b{font-weight:500;font-size:21px;line-height:1.25}
 .passi span{color:var(--tenue);font-size:16.5px;line-height:1.5;padding-top:4px}
 .scorri{overflow-x:auto;margin-top:clamp(48px,6vw,80px)}
 .durate{width:100%;min-width:560px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
 .durate caption{text-align:left;font-weight:500;font-size:24px;letter-spacing:-.01em;margin-bottom:14px}
-.durate th{text-align:left;color:var(--tenue);font-weight:500;font-size:15px;border-bottom:1.5px solid var(--verde);padding:10px 14px}
+.durate th{text-align:left;color:var(--tenue);font-weight:500;font-size:15px;border-bottom:1.5px solid var(--nero);padding:10px 14px}
 .durate td{border-bottom:1px solid var(--riga);padding:16px 14px;vertical-align:top}
 .durate th:first-child,.durate td:first-child{padding-left:0}
-.durate td:nth-child(2){white-space:nowrap;font-weight:600;color:var(--verde)}
+.durate td:nth-child(2){white-space:nowrap;font-weight:600;color:var(--nero)}
 .avvisi{margin:28px 0 34px;padding-left:20px;color:var(--tenue);max-width:70ch}
 .avvisi li{margin:5px 0}
 
@@ -213,14 +221,14 @@ h3{font-size:22px;margin:0 0 6px;font-weight:500}
 .sedi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .sede{display:flex;flex-direction:column;background:var(--bianco);border:1px solid var(--riga);border-radius:var(--r);padding:clamp(26px,3.6vw,46px)}
 .sede .paese{color:var(--tenue);font-weight:500;font-size:16px;margin:0 0 6px}
-.sede h3{font-size:clamp(28px,3.2vw,42px);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--verde);margin:0 0 24px}
+.sede h3{font-size:clamp(28px,3.2vw,42px);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--nero);margin:0 0 24px}
 .sede dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0;align-items:center}
 .sede dt{color:var(--tenue);font-size:15px}
 .sede dt,.sede dd{border-top:1px solid var(--riga)}
 .sede dt{align-self:stretch;display:flex;align-items:center;padding-right:20px}
 .sede dd{margin:0;min-width:0;overflow-wrap:anywhere;padding:12px 0}
 .sede dd a{display:inline-block;padding:9px 0;margin:-9px 0;color:var(--testo);font-weight:500}
-.sede dd a:hover{color:var(--verde)}
+.sede dd a:hover{color:var(--rosso)}
 .sede dd a[href^="tel"],.sede dd a[href*="wa.me"]{white-space:nowrap}
 .sede .tasti{margin-top:auto;padding-top:28px}
 .sede .tasto{padding:13px 22px;font-size:16.5px}
@@ -228,13 +236,13 @@ h3{font-size:22px;margin:0 0 6px;font-weight:500}
 /* sottopagine: una pratica per pagina */
 section.pagina{padding-top:clamp(28px,4vw,56px)}
 .indietro{display:inline-block;margin:0 0 22px;padding:10px 0;color:var(--tenue);font-weight:500;font-size:16.5px;text-decoration:none;transition:color .2s}
-.indietro:hover{color:var(--verde);text-decoration:underline}
-.pagina h1{font-size:clamp(40px,6.4vw,90px);margin:0 0 24px;font-weight:300;line-height:.98;letter-spacing:-.024em;color:var(--verde)}
+.indietro:hover{color:var(--rosso);text-decoration:underline}
+.pagina h1{font-size:clamp(40px,6.4vw,90px);margin:0 0 24px;font-weight:300;line-height:.98;letter-spacing:-.024em;color:var(--nero)}
 .pagina h2{margin-top:68px;font-size:clamp(28px,3.2vw,42px)}
 .pagina .intro{font-size:clamp(19px,1.55vw,22px)}
 .scheda{background:var(--bianco);border:1px solid var(--riga);border-radius:var(--r);padding:10px clamp(22px,3.4vw,44px) 18px}
 .righe{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;margin:0}
-.righe dt{font-weight:500;font-size:18px;color:var(--verde);padding:20px 24px 20px 0;border-top:1px solid var(--riga)}
+.righe dt{font-weight:500;font-size:18px;color:var(--nero);padding:20px 24px 20px 0;border-top:1px solid var(--riga)}
 .righe dd{margin:0;min-width:0;padding:20px 0;border-top:1px solid var(--riga)}
 .righe dt:first-of-type,.righe dt:first-of-type + dd{border-top:0}
 .righe ul{margin:0;padding-left:20px}
@@ -246,10 +254,9 @@ section.pagina{padding-top:clamp(28px,4vw,56px)}
 }
 
 /* INVITO FINALE, uguale in ogni pagina: un bivio. I due tasti sono due cartelli di direzione, uno per sede. */
-section.chiusura{background:var(--verde);color:#fff;text-align:center;padding:clamp(72px,10vw,150px) 0}
-section.chiusura ::selection{background:#fff;color:var(--verde)}
+section.chiusura{background:var(--nero) var(--grana);color:#fff;text-align:center;padding:clamp(72px,10vw,150px) 0}
 section.chiusura > .largo > h2{font-size:clamp(40px,7vw,104px);line-height:.96;letter-spacing:-.026em;color:#fff;margin-bottom:22px}
-.chiusura .intro{margin:0 auto clamp(36px,4.5vw,56px);font-size:clamp(19px,1.55vw,22px);color:var(--foglia)}
+.chiusura .intro{margin:0 auto clamp(36px,4.5vw,56px);font-size:clamp(19px,1.55vw,22px);color:var(--chiaro)}
 .chiusura .tasti{justify-content:center;align-items:center;gap:18px 20px}
 .chiusura .tasto{display:inline-flex;align-items:center;gap:16px;background:var(--bianco);color:var(--testo);border:0;border-radius:10px;padding:21px 26px;font-weight:600;font-size:clamp(18px,1.7vw,23px);letter-spacing:0;box-shadow:inset 0 0 0 3.5px var(--bianco),inset 0 0 0 6px var(--testo);transition:transform .45s var(--morbido)}
 .chiusura .tasto:nth-child(1)::before,.chiusura .tasto:nth-child(2)::after{content:"";flex:none;width:34px;height:25px;background:var(--testo)}
@@ -259,7 +266,7 @@ section.chiusura > .largo > h2{font-size:clamp(40px,7vw,104px);line-height:.96;l
 .chiusura .tasto:nth-child(1):hover{transform:translateX(-8px)}
 .chiusura .tasto:nth-child(2):hover{transform:translateX(8px)}
 .chiusura .tasto.vuoto{flex-basis:100%;justify-content:center;background:none;box-shadow:none;border-radius:2px;padding:12px 0 4px;color:#fff;font-weight:500;font-size:17px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.chiusura .tasto.vuoto:hover{background:none;color:var(--foglia);transform:none}
+.chiusura .tasto.vuoto:hover{background:none;color:var(--chiaro);transform:none}
 .chiusura a:focus-visible,.chiusura .tasto:focus-visible{outline-color:#fff}
 
 /* QUIZ GOAT. Qui, e solo qui, il sito veste i colori e il carattere dell'app: blu notte, oro, Lexend. */
@@ -291,19 +298,19 @@ section.chiusura > .largo > h2{font-size:clamp(40px,7vw,104px);line-height:.96;l
 .avviso,.corso{background:var(--bianco);border-radius:var(--r)}
 .avviso{padding:26px 28px 24px}
 .avviso .quando{margin:0 0 8px;color:var(--tenue);font-size:15px;font-weight:500}
-.avviso h3,.avviso h4,.corso h3,.corso h4{font-size:24px;margin:0 0 8px;font-weight:500;line-height:1.18;letter-spacing:-.012em;color:var(--verde)}
+.avviso h3,.avviso h4,.corso h3,.corso h4{font-size:24px;margin:0 0 8px;font-weight:500;line-height:1.18;letter-spacing:-.012em;color:var(--nero)}
 .avviso p:last-child,.corso p{margin:0;color:var(--tenue);font-size:17px;line-height:1.5}
 .avviso p a{display:inline-block;padding:6px 0;font-weight:500;white-space:nowrap}
 .corso{display:grid;grid-template-columns:70px minmax(0,1fr);gap:20px;align-items:center;padding:16px 24px 16px 16px}
-.giorno{display:grid;justify-items:center;background:var(--verde);color:#fff;border-radius:4px;padding:10px 4px 11px;line-height:1.05}
+.giorno{display:grid;justify-items:center;background:var(--nero);color:#fff;border-radius:4px;padding:10px 4px 11px;line-height:1.05}
 .giorno b{font-size:30px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .giorno span{font-size:14px;font-weight:500}
 .senza{margin:0;padding:22px 26px;border:1px dashed var(--contorno);border-radius:var(--r);color:var(--tenue);font-size:17px}
 .altro{display:inline-block;margin-top:28px;padding:10px 0;font-weight:500;text-decoration:underline}
-.altro:hover{color:var(--verde-notte)}
+.altro:hover{color:var(--rosso)}
 
 /* guide: le stesse figure delle patenti, con la tavola intera */
-.guida .fig{aspect-ratio:16/9;padding:0;background:var(--bianco);border:1px solid var(--riga)}
+.guida .fig{aspect-ratio:16/9;padding:0;border:1px solid var(--riga)}
 .guida .fig img{object-fit:contain}
 .pat.guida b{font-weight:400;font-size:clamp(22px,2vw,27px);letter-spacing:-.012em}
 
@@ -313,9 +320,9 @@ section.chiusura > .largo > h2{font-size:clamp(40px,7vw,104px);line-height:.96;l
 .domanda{border-bottom:1px solid var(--riga)}
 .domanda summary{position:relative;cursor:pointer;list-style:none;padding:26px 56px 26px 0;font-weight:500;font-size:clamp(19px,1.7vw,22px);line-height:1.3;transition:color .2s}
 .domanda summary::-webkit-details-marker{display:none}
-.domanda summary::after{content:"";position:absolute;right:4px;top:50%;margin-top:-13px;width:26px;height:26px;background:var(--verde);-webkit-mask:var(--piu) center/contain no-repeat;mask:var(--piu) center/contain no-repeat;transition:transform .5s var(--morbido)}
+.domanda summary::after{content:"";position:absolute;right:4px;top:50%;margin-top:-13px;width:26px;height:26px;background:var(--nero);-webkit-mask:var(--piu) center/contain no-repeat;mask:var(--piu) center/contain no-repeat;transition:transform .5s var(--morbido)}
 .domanda[open] summary::after{transform:rotate(135deg)}
-.domanda summary:hover{color:var(--verde)}
+.domanda summary:hover{color:var(--rosso)}
 .risposta{padding:0 56px 28px 0;color:var(--tenue);max-width:66ch}
 .risposta p{margin:0 0 10px}
 .risposta p:last-child{margin:0}
@@ -343,15 +350,15 @@ button.tasto{font:inherit;font-weight:500;cursor:pointer}
 .campo{display:grid;gap:6px;margin:0 0 16px;font-weight:500;font-size:16.5px}
 .campo input,.campo textarea,.campo select{width:100%;font:inherit;font-weight:400;font-size:17.5px;color:var(--testo);background:var(--bianco);border:1px solid var(--contorno);border-radius:var(--r);padding:12px 14px;min-height:48px}
 .campo textarea{resize:vertical;line-height:1.5}
-.campo input:focus-visible,.campo textarea:focus-visible,.campo select:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
-.campo ::placeholder{color:#69766F;opacity:1}
+.campo input:focus-visible,.campo textarea:focus-visible,.campo select:focus-visible{outline:2px solid var(--nero);outline-offset:2px}
+.campo ::placeholder{color:#666B74;opacity:1}
 .gestione .bacheca{padding:20px;border:1px dashed var(--contorno);border-radius:var(--r)}
-.barra-pubblica{position:sticky;bottom:0;z-index:9;background:var(--carta);border-top:1px solid var(--riga);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.barra-pubblica{position:sticky;bottom:0;z-index:9;background:var(--fondo);border-top:1px solid var(--riga);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 .barra-pubblica .largo{max-width:840px;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .barra-pubblica span{color:var(--tenue);font-size:16.5px}
 
 /* piede */
-.piede{background:var(--verde-notte);padding:56px 0 calc(60px + env(safe-area-inset-bottom,0px));color:#9FB5AA;font-size:15.5px}
+.piede{background:var(--notte);padding:56px 0 calc(60px + env(safe-area-inset-bottom,0px));color:#9BA0AA;font-size:15.5px}
 .piede .largo{display:flex;gap:28px;align-items:flex-start}
 .piede img{width:66px;flex:none}
 .piede p{margin:4px 0;overflow-wrap:anywhere}
@@ -444,7 +451,7 @@ button.tasto{font:inherit;font-weight:500;cursor:pointer}
   .durate thead{display:none}
   .durate tr{display:block;padding:14px 0;border-bottom:1px solid var(--riga)}
   .durate td{display:block;border:0;padding:1px 0}
-  .durate td:first-child{color:var(--verde);font-weight:600}
+  .durate td:first-child{color:var(--nero);font-weight:600}
   .durate td:nth-child(2){color:var(--testo)}
 }
 @media (max-width:360px){
